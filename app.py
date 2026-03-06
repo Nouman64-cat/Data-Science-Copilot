@@ -98,6 +98,20 @@ with st.sidebar:
         st.metric("Total Tokens", f"{totals['total_tokens']:,}")
         st.metric("Est. Cost", f"${totals['total_cost_usd']:.4f}")
 
+        # Download best model
+        model_path = os.path.join("models", "best_model.pkl")
+        if os.path.exists(model_path):
+            st.markdown("---")
+            st.markdown("### 📦 Download Model")
+            with open(model_path, "rb") as f:
+                st.download_button(
+                    label="⬇️ Download Best Model (.pkl)",
+                    data=f,
+                    file_name="best_model.pkl",
+                    mime="application/octet-stream",
+                    use_container_width=True,
+                )
+
     st.markdown("---")
     st.markdown(
         "<p style='text-align:center; color:#64748b; font-size:0.72rem;'>"
@@ -253,7 +267,7 @@ else:
                             with col:
                                 fname = os.path.basename(plot_files[pi]).replace("_", " ").replace(".png", "").title()
                                 st.markdown(f"**{fname}**")
-                                st.image(plot_files[pi], use_container_width=True)
+                                st.image(plot_files[pi])
             else:
                 st.info("No plot files found in the `plots/` directory.")
         else:

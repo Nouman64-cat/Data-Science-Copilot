@@ -17,8 +17,9 @@ build/
 *.swp
 *.swo
 
-# Generated plots & temp files
+# Generated plots, models & temp files
 plots/
+models/
 temp/
 *.png
 
